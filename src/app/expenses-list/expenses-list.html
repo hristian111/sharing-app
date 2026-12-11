@@ -1,0 +1,24 @@
+<section class="card">
+  <h2>Expenses</h2>
+
+  <ul class="expenses">
+    @for (expense of store.expenses(); track expense.id) {
+      <li>
+        <div class="expense-header">
+          <strong>{{ expense.title }}</strong>
+          <span>{{ expense.amount | eur }}</span>
+        </div>
+        <p class="details">
+          @if (expense.isPayment) {
+            Debt paid back
+          } @else {
+            Paid by {{ store.memberName(expense.payerId) }} · Split between
+            {{ participantNames(expense) }}
+          }
+        </p>
+      </li>
+    } @empty {
+      <li class="empty">No expenses yet.</li>
+    }
+  </ul>
+</section>

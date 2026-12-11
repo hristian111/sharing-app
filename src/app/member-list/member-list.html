@@ -1,0 +1,45 @@
+<section class="card">
+  <h2>Members</h2>
+
+  <form class="add-form" [formGroup]="form" (ngSubmit)="add()">
+    <input formControlName="name" placeholder="Name, e.g. Anna" aria-label="Member name" />
+    <button type="submit">Add</button>
+  </form>
+  @if (form.controls.name.invalid && form.controls.name.dirty) {
+    <p class="error">Please enter a name.</p>
+  }
+
+  <ul class="members">
+    @for (member of store.members(); track member.id) {
+      <li>
+        <span>{{ member.name }}</span>
+        <button
+          type="button"
+          class="remove-button"
+          [disabled]="!store.canRemoveMember(member.id)"
+          [title]="store.canRemoveMember(member.id) ? 'Remove' : 'Used in an expense, cannot be removed'"
+          (click)="store.removeMember(member.id)"
+        >
+          <!-- Trash icon -->
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M19 6l-1 14H6L5 6" />
+          </svg>
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">No members yet.</li>
+    }
+  </ul>
+</section>

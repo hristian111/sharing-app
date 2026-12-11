@@ -1,0 +1,25 @@
+<section class="card">
+  <h2>Overview</h2>
+
+  <p class="total">
+    Total spent: <strong>{{ store.total() | eur }}</strong>
+  </p>
+
+  <h3>Who owes whom</h3>
+  <ul class="payments">
+    <!-- Payments have no id, so they are tracked by position. -->
+    @for (payment of store.payments(); track $index) {
+      <li>
+        <span>
+          {{ store.memberName(payment.fromId) }} owes {{ store.memberName(payment.toId) }}
+          <strong>{{ payment.amount | eur }}</strong>
+        </span>
+        <button type="button" class="secondary settle-button" (click)="settleDebt(payment)">
+          Mark as paid
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">Nobody owes anything.</li>
+    }
+  </ul>
+</section>

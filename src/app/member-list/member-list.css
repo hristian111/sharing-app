@@ -1,0 +1,48 @@
+.add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.add-form input {
+  flex: 1;
+}
+
+.members {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.members li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.members li:last-child {
+  border-bottom: none;
+}
+
+/* Icon-only button, without the blue background. */
+.remove-button {
+  display: flex;
+  padding: 4px;
+  border: none;
+  color: var(--muted);
+  background: none;
+}
+
+.remove-button:hover {
+  color: var(--error);
+  background: none;
+}
+
+/* After :hover, so a disabled button stays grey. */
+.remove-button:disabled {
+  color: var(--muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+}

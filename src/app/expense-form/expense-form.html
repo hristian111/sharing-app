@@ -1,0 +1,69 @@
+@if (store.members().length > 0) {
+  <button type="button" class="open-button" (click)="open()">+ Add expense</button>
+} @else {
+  <p class="hint">Add members first, then you can add expenses.</p>
+}
+
+@if (isOpen()) {
+  <div class="backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="expense-form-title">
+      <h2 id="expense-form-title">New expense</h2>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <label>
+          Title
+          <input formControlName="title" placeholder="e.g. Dinner" />
+          @if (form.controls.title.invalid && form.controls.title.touched) {
+            <span class="error">Please enter a title.</span>
+          }
+        </label>
+
+        <label>
+          Amount (EUR)
+          <input type="number" formControlName="amount" min="0.01" step="0.01" placeholder="60.00" />
+          @if (form.controls.amount.invalid && form.controls.amount.touched) {
+            <span class="error">Please enter an amount above 0.</span>
+          }
+        </label>
+
+        <label>
+          Paid by
+          <select formControlName="payerId">
+            <option value="" disabled>Who paid?</option>
+            @for (member of store.members(); track member.id) {
+              <option [value]="member.id">{{ member.name }}</option>
+            }
+          </select>
+          @if (form.controls.payerId.invalid && form.controls.payerId.touched) {
+            <span class="error">Please choose who paid.</span>
+          }
+        </label>
+
+        <fieldset>
+          <legend>Split between</legend>
+          <div class="participants">
+            @for (member of store.members(); track member.id) {
+              <label class="participant">
+                <input
+                  type="checkbox"
+                  [checked]="isParticipant(member.id)"
+                  (change)="toggleParticipant(member.id)"
+                />
+                {{ member.name }}
+              </label>
+            }
+          </div>
+          <!-- No touched check: everyone starts ticked. -->
+          @if (form.controls.participantIds.invalid) {
+            <p class="error">Please choose at least one person.</p>
+          }
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="secondary" (click)="close()">Cancel</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
