@@ -1,0 +1,38 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 4px 0 24px;
+  color: var(--muted);
+}
+
+/* Two columns; on a narrow screen they wrap, one under the other. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* flex: grow, shrink, starting width. The main column grows twice as fast. */
+.sidebar {
+  flex: 1 1 280px;
+}
+
+.main {
+  flex: 2 1 360px;
+}
+
+.sidebar,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

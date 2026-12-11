@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { ExpenseForm } from './expense-form/expense-form';
+import { ExpensesList } from './expenses-list/expenses-list';
+import { MemberList } from './member-list/member-list';
+import { SettlementSummary } from './settlement-summary/settlement-summary';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [MemberList, ExpenseForm, ExpensesList, SettlementSummary],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('sharing-app');
-}
+export class App {}
