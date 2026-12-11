@@ -1,59 +1,40 @@
-# SharingApp
+# Trip expenses
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.7.
+A small app for sharing the costs of a trip. Add the people, add what each of them paid and for
+whom, and the app shows the total spent and who owes whom, with as few payments as it can.
 
-## Development server
+## Run it
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Needs Node.js 22.22+, 24.15+ or 26+.
 
 ```bash
-ng generate component component-name
+npm install
+npm start       # http://localhost:4200
+npm test        # unit tests (Vitest)
+npm run build   # production build in dist/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Features
 
-```bash
-ng generate --help
-```
+- Add members, and remove a member who is not part of any expense.
+- Add an expense in a modal: title, amount in EUR, who paid, and who shares it (everyone by default).
+- See all expenses, the total spent, and who owes whom.
+- Mark a payment as paid.
+- The data is kept in `localStorage`, so it survives a page reload. There is no backend.
 
-## Building
+## Tech
 
-To build the project run:
+Angular 22 with standalone components, signals and no zone.js. Reactive Forms for validation,
+plain CSS.
 
-```bash
-ng build
-```
+## Structure
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| File | What it does |
+| --- | --- |
+| `settlement.ts` | `calculateBalances` and `simplifyDebts`: the money logic, plain functions without Angular |
+| `money.ts`, `eur-pipe.ts` | euros ↔ cents, and showing cents as "20.00 EUR" |
+| `group.store.ts` | the members and the expenses as signals, saved to `localStorage` |
+| `member-list/`, `expense-form/`, `expenses-list/`, `settlement-summary/` | the four parts of the page |
+| `models/` | `Member`, `Expense`, `Payment` |
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
