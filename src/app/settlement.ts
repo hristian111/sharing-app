@@ -14,16 +14,17 @@ export function calculateBalances(members: Member[], expenses: Expense[]): Map<s
   }
 
   for (const expense of expenses) {
+    // Nobody shares it, so it is skipped: the balances still add up to 0, and no dividing by 0.
+    if (expense.participantIds.length === 0) {
+      continue;
+    }
+
     const payerBalance = balances.get(expense.payerId) ?? 0;
     balances.set(expense.payerId, payerBalance + expense.amount);
 
     const participantsLength = expense.participantIds.length;
-    // Avoids dividing by 0.
-    if (participantsLength === 0) {
-      continue;
-    }
-   
-    //The share is rounded down, to avoid paying more than total.
+
+    // The share is rounded down, to avoid paying more than the total.
     const share = Math.floor(expense.amount / participantsLength);
     const leftOverCents = expense.amount % participantsLength;
 

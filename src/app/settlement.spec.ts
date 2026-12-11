@@ -62,6 +62,13 @@ describe('calculateBalances', () => {
     expect(balances.get('clara')).toBe(0);
     expect(sumOf(balances)).toBe(0);
   });
+
+  it('an expense with no participants changes nothing', () => {
+    const balances = calculateBalances(members, [expense(3000, 'anna', [])]);
+
+    expect(balances.get('anna')).toBe(0);
+    expect(sumOf(balances)).toBe(0);
+  });
 });
 
 // Hand-written balances, so a failing test here points at simplifyDebts only.
